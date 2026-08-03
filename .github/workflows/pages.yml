@@ -1,0 +1,57 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Prepare static site
+        shell: bash
+        run: |
+          mkdir -p _site/web _site/data
+          cp web/index.html web/app.js web/styles.css _site/web/
+          cp data/map-nodes.json data/map-edges.json data/tshirt-lifecycle.jsonld _site/data/
+          touch _site/.nojekyll
+          printf '%s\n' \
+            '<!doctype html>' \
+            '<html lang="en">' \
+            '<head>' \
+            '  <meta charset="utf-8">' \
+            '  <meta name="viewport" content="width=device-width,initial-scale=1">' \
+            '  <meta http-equiv="refresh" content="0; url=web/">' \
+            '  <title>T-shirt Value Chain — EPCIS Map</title>' \
+            '</head>' \
+            '<body><p><a href="web/">Open the EPCIS map</a></p></body>' \
+            '</html>' > _site/index.html
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

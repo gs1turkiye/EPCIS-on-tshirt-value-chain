@@ -4,8 +4,8 @@ const NS = "http://www.w3.org/2000/svg";
 const CELL_W = 190, CELL_H = 132, PAD_X = 115, PAD_Y = 85;
 
 const translations = {
-  en: { prototype:"GS1 / EPCIS 2.0 prototype", title:"T-shirt value chain", subtitle:"From production and use to reuse and fibre recycling", language:"Language", mapFilters:"Map filters", flow:"Flow", all:"All", forwardFlow:"Forward flow", reverseFlow:"Reverse flow", circularReturn:"Circular return", branching:"Branching", terminal:"Terminal", eventType:"Event type", clearSelection:"Clear selection", serverlessUse:"Serverless use", forward:"forward", reverseCircular:"reverse/circular", terminalLower:"terminal", mapLabel:"T-shirt value-chain grid map", edgeLabel:"EPCIS event connections", details:"Details", selectPrompt:"Select a node or connection", selectHelp:"Actor/product information, academic evidence and related EPCIS JSON-LD appear here.", loading:"Loading data…", node:"node", edge:"edge", event:"EPCIS event", offline:"Offline", missingFile:"Missing file", offlineError:"Offline file error", filesFailed:"Files could not be loaded", chooseThree:"Select all three files in the same operation.", offlineReady:"Offline mode ready", chooseFiles:"Select the three data files", serverlessInstructions:"Using the Serverless use field above, select the following three files at the same time:", dataFolder:"The files are in the data folder. No data leaves your computer.", technicalError:"Technical error", actorRole:"Actor role", productService:"Product/service", coordinate:"Coordinate", tier:"Tier", evidence:"Evidence", papers:"papers", placeholderIds:"Placeholder identifiers", connections:"Connections", flowLabel:"Flow", source:"Source", target:"Target", terminalOutput:"Terminal output", confidence:"Confidence", sources:"Sources", productsQuantities:"Products and quantities", epcisEvents:"EPCIS events", noBizStep:"no bizStep", noAction:"no action" },
-  tr: { prototype:"GS1 / EPCIS 2.0 prototipi", title:"T-shirt değer zinciri", subtitle:"Üretimden kullanıma, yeniden kullanımdan lif geri dönüşümüne", language:"Dil", mapFilters:"Harita filtreleri", flow:"Akış", all:"Tümü", forwardFlow:"İleri akış", reverseFlow:"Tersine akış", circularReturn:"Döngüsel dönüş", branching:"Dallanma", terminal:"Terminal", eventType:"Olay türü", clearSelection:"Seçimi temizle", serverlessUse:"Sunucusuz kullanım", forward:"ileri", reverseCircular:"ters/döngü", terminalLower:"terminal", mapLabel:"T-shirt değer zinciri grid haritası", edgeLabel:"EPCIS olay bağlantıları", details:"Detay", selectPrompt:"Bir node veya bağlantı seçin", selectHelp:"Aktör/ürün bilgileri, akademik kanıt ve ilişkili EPCIS JSON-LD burada gösterilir.", loading:"Veri yükleniyor…", node:"node", edge:"edge", event:"EPCIS olayı", offline:"Offline", missingFile:"Eksik dosya", offlineError:"Offline dosya hatası", filesFailed:"Dosyalar yüklenemedi", chooseThree:"Üç dosyayı aynı seçimde işaretleyin.", offlineReady:"Offline mod hazır", chooseFiles:"Üç veri dosyasını seçin", serverlessInstructions:"Üstteki Sunucusuz kullanım alanından aşağıdaki üç dosyayı aynı anda seçin:", dataFolder:"Dosyalar data klasöründedir. Hiçbir veri dışarı gönderilmez.", technicalError:"Teknik hata", actorRole:"Aktör rolü", productService:"Ürün/hizmet", coordinate:"Koordinat", tier:"Tier", evidence:"Kanıt", papers:"makale", placeholderIds:"Placeholder kimlikler", connections:"Bağlantılar", flowLabel:"Akış", source:"Kaynak", target:"Hedef", terminalOutput:"Terminal çıktı", confidence:"Güven", sources:"Kaynaklar", productsQuantities:"Ürün ve miktarlar", epcisEvents:"EPCIS olayları", noBizStep:"bizStep yok", noAction:"action yok" }
+  en: { prototype:"GS1 / EPCIS 2.0 prototype", title:"T-shirt value chain", subtitle:"From production and use to reuse and fibre recycling", language:"Language", mapFilters:"Map filters", flow:"Flow", all:"All", forwardFlow:"Forward flow", reverseFlow:"Reverse flow", circularReturn:"Circular return", branching:"Branching", terminal:"Terminal", eventType:"Event type", clearSelection:"Clear selection", closedLoop:"↻ Closed-loop recycling", closedLoopShort:"closed loop", loopTitle:"Closed-loop recycling route", loopHelp:"Two linked transformations return post-consumer textile material to yarn production.", loopStep1:"1 · Textile-to-fibre recycling", loopStep2:"2 · Recycled fibre-to-yarn production", dataLoadError:"Map data could not be loaded", forward:"forward", reverseCircular:"reverse/circular", terminalLower:"terminal", mapLabel:"T-shirt value-chain grid map", edgeLabel:"EPCIS event connections", details:"Details", selectPrompt:"Select a node or connection", selectHelp:"Actor/product information, academic evidence and related EPCIS JSON-LD appear here.", loading:"Loading data…", node:"node", edge:"edge", event:"EPCIS event", technicalError:"Technical error", actorRole:"Actor role", productService:"Product/service", coordinate:"Coordinate", tier:"Tier", evidence:"Evidence", papers:"papers", placeholderIds:"Placeholder identifiers", connections:"Connections", flowLabel:"Flow", source:"Source", target:"Target", terminalOutput:"Terminal output", confidence:"Confidence", sources:"Sources", productsQuantities:"Products and quantities", epcisEvents:"EPCIS events", noBizStep:"no bizStep", noAction:"no action" },
+  tr: { prototype:"GS1 / EPCIS 2.0 prototipi", title:"T-shirt değer zinciri", subtitle:"Üretimden kullanıma, yeniden kullanımdan lif geri dönüşümüne", language:"Dil", mapFilters:"Harita filtreleri", flow:"Akış", all:"Tümü", forwardFlow:"İleri akış", reverseFlow:"Tersine akış", circularReturn:"Döngüsel dönüş", branching:"Dallanma", terminal:"Terminal", eventType:"Olay türü", clearSelection:"Seçimi temizle", closedLoop:"↻ Kapalı döngü geri dönüşüm", closedLoopShort:"kapalı döngü", loopTitle:"Kapalı döngü geri dönüşüm rotası", loopHelp:"Birbirine bağlı iki dönüşüm, tüketim sonrası tekstil malzemesini iplik üretimine geri döndürür.", loopStep1:"1 · Tekstilden life geri dönüşüm", loopStep2:"2 · Geri dönüştürülmüş liften iplik üretimi", dataLoadError:"Harita verileri yüklenemedi", forward:"ileri", reverseCircular:"ters/döngü", terminalLower:"terminal", mapLabel:"T-shirt değer zinciri grid haritası", edgeLabel:"EPCIS olay bağlantıları", details:"Detay", selectPrompt:"Bir node veya bağlantı seçin", selectHelp:"Aktör/ürün bilgileri, akademik kanıt ve ilişkili EPCIS JSON-LD burada gösterilir.", loading:"Veri yükleniyor…", node:"node", edge:"edge", event:"EPCIS olayı", technicalError:"Teknik hata", actorRole:"Aktör rolü", productService:"Ürün/hizmet", coordinate:"Koordinat", tier:"Tier", evidence:"Kanıt", papers:"makale", placeholderIds:"Placeholder kimlikler", connections:"Bağlantılar", flowLabel:"Akış", source:"Kaynak", target:"Hedef", terminalOutput:"Terminal çıktı", confidence:"Güven", sources:"Kaynaklar", productsQuantities:"Ürün ve miktarlar", epcisEvents:"EPCIS olayları", noBizStep:"bizStep yok", noAction:"action yok" }
 };
 const t = key => translations[state.language][key];
 
@@ -18,8 +18,7 @@ const contentLabel = value => contentTranslations[value] || value;
 function emptyDetails() { return `<p class="eyebrow">${t("details")}</p><h2>${t("selectPrompt")}</h2><p>${t("selectHelp")}</p>`; }
 function updateStatus() {
   if (state.mode === "loaded") $("#status").textContent = `${state.nodes.length} ${t("node")} · ${state.edges.length} ${t("edge")} · ${state.events.length} ${t("event")}`;
-  else if (state.mode === "offline") $("#status").textContent = `${t("offline")} · ${state.nodes.length} ${t("node")} · ${state.edges.length} ${t("edge")} · ${state.events.length} ${t("event")}`;
-  else $("#status").textContent = t(state.mode === "offlineReady" ? "offlineReady" : "loading");
+  else $("#status").textContent = t("loading");
 }
 function setLanguage(language) {
   state.language = language;
@@ -28,7 +27,7 @@ function setLanguage(language) {
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
   document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
   updateStatus();
-  if (state.selected?.type === "node") selectNode(state.selected.id); else if (state.selected?.type === "edge") selectEdge(state.selected.id); else $("#details").innerHTML = emptyDetails();
+  if (state.selected?.type === "node") selectNode(state.selected.id); else if (state.selected?.type === "edge") selectEdge(state.selected.id); else if (state.selected?.type === "route") selectClosedLoop(); else $("#details").innerHTML = emptyDetails();
 }
 
 async function loadData() {
@@ -43,28 +42,6 @@ async function loadData() {
   state.events = lifecycle.epcisBody.eventList;
   render();
   state.mode = "loaded"; updateStatus();
-}
-
-async function loadLocalFiles(fileList) {
-  const files = [...fileList];
-  const required = ["map-nodes.json", "map-edges.json", "tshirt-lifecycle.jsonld"];
-  const byName = new Map(files.map(file => [file.name, file]));
-  const missing = required.filter(name => !byName.has(name));
-  if (missing.length) throw new Error(`${t("missingFile")}: ${missing.join(", ")}`);
-  const parsed = await Promise.all(required.map(async name => JSON.parse(await byName.get(name).text())));
-  const [nodeData, edgeData, lifecycle] = parsed;
-  state.nodes = nodeData.nodes;
-  state.edges = edgeData.edges;
-  state.events = lifecycle.epcisBody.eventList;
-  clearMap();
-  render();
-  state.mode = "offline"; updateStatus();
-}
-
-function clearMap() {
-  $("#nodeLayer").replaceChildren();
-  $("#edgeLayer").replaceChildren();
-  $("#eventFilter").innerHTML = `<option value="all">${t("all")}</option>`;
 }
 
 function point(nodeId) {
@@ -91,7 +68,7 @@ function render() {
 function addMarkers() {
   const svg = $("#edgeLayer");
   const defs = document.createElementNS(NS, "defs");
-  [["arrowForward", "#2e64a1"], ["arrowReverse", "#c26029"], ["arrowTerminal", "#9c3b3b"]].forEach(([id, fill]) => {
+  [["arrowForward", "#2e64a1"], ["arrowReverse", "#c26029"], ["arrowLoop", "#27816a"], ["arrowTerminal", "#9c3b3b"]].forEach(([id, fill]) => {
     const marker = document.createElementNS(NS, "marker");
     Object.entries({id, markerWidth: 8, markerHeight: 8, refX: 7, refY: 4, orient: "auto", markerUnits: "strokeWidth"}).forEach(([k,v]) => marker.setAttribute(k,v));
     const path = document.createElementNS(NS, "path");
@@ -108,7 +85,8 @@ function curve(a, b) {
 }
 
 function edgeClass(edge) {
-  return ["reverse", "circular-return", "branching", "downcycling", "terminal"].includes(edge.direction) ? edge.direction : "forward";
+  const direction = ["reverse", "circular-return", "branching", "downcycling", "terminal"].includes(edge.direction) ? edge.direction : "forward";
+  return ["E02", "E16"].includes(edge.edgeId) ? `${direction} closed-loop` : direction;
 }
 
 function renderEdges() {
@@ -137,6 +115,17 @@ function renderEdges() {
     if (multi) {
       const dot=document.createElementNS(NS,"circle"); dot.setAttribute("cx",junction.x); dot.setAttribute("cy",junction.y); dot.setAttribute("r",5); dot.setAttribute("class","junction"); svg.append(dot);
     }
+    if (["E02", "E16"].includes(edge.edgeId)) {
+      const label = document.createElementNS(NS, "text");
+      label.setAttribute("x", junction.x);
+      label.setAttribute("y", junction.y - (edge.edgeId === "E16" ? 16 : 10));
+      label.setAttribute("text-anchor", "middle");
+      label.setAttribute("class", "edge-label");
+      label.dataset.edgeId = edge.edgeId;
+      label.dataset.i18n = edge.edgeId === "E16" ? "loopStep1" : "loopStep2";
+      label.textContent = t(label.dataset.i18n);
+      svg.append(label);
+    }
   });
 }
 
@@ -161,6 +150,7 @@ function populateFilters() {
   $("#flowFilter").addEventListener("change", applyFilters);
   $("#eventFilter").addEventListener("change", applyFilters);
   $("#resetButton").addEventListener("click", resetSelection);
+  $("#closedLoopButton").addEventListener("click", selectClosedLoop);
 }
 
 function eventByRef(ref) { return state.events.find(event => event.eventID === `urn:placeholder:${ref}`); }
@@ -168,10 +158,11 @@ function eventsForEdge(edge) { return edge.eventPlan.map(plan => eventByRef(plan
 
 function selectNode(nodeId) {
   state.selected = {type:"node", id:nodeId};
+  $("#closedLoopButton").classList.remove("active");
   const node = state.nodes.find(item => item.nodeId === nodeId);
   const edges = state.edges.filter(edge => edge.sourceNodeIds.includes(nodeId) || edge.targetNodeIds.includes(nodeId));
   document.querySelectorAll(".node").forEach(el => el.classList.toggle("selected", el.dataset.nodeId === nodeId));
-  document.querySelectorAll(".edge-line").forEach(el => el.classList.toggle("selected", edges.some(e => e.edgeId === el.dataset.edgeId)));
+  document.querySelectorAll(".edge-line,.edge-label").forEach(el => el.classList.toggle("selected", edges.some(e => e.edgeId === el.dataset.edgeId)));
   $("#details").innerHTML = `<p class="eyebrow">Node · ${node.nodeId}</p><h2>${contentLabel(node.label)}</h2>
     <dl class="detail-grid"><dt>${t("actorRole")}</dt><dd>${node.actorRole}</dd><dt>${t("productService")}</dt><dd>${node.productOrService}</dd><dt>${t("coordinate")}</dt><dd>x:${node.x}, y:${node.y}</dd><dt>${t("tier")}</dt><dd>${node.upstreamTier ?? "—"}</dd><dt>${t("evidence")}</dt><dd>${node.evidence.paperCount} ${t("papers")} · ${node.evidence.status}</dd></dl>
     <h3>${t("placeholderIds")}</h3><pre>${escapeHtml(JSON.stringify(node.identifiers,null,2))}</pre>
@@ -181,8 +172,9 @@ function selectNode(nodeId) {
 
 function selectEdge(edgeId) {
   state.selected = {type:"edge", id:edgeId};
+  $("#closedLoopButton").classList.remove("active");
   const edge = state.edges.find(item => item.edgeId === edgeId), events = eventsForEdge(edge);
-  document.querySelectorAll(".edge-line").forEach(el => el.classList.toggle("selected", el.dataset.edgeId === edgeId));
+  document.querySelectorAll(".edge-line,.edge-label").forEach(el => el.classList.toggle("selected", el.dataset.edgeId === edgeId));
   document.querySelectorAll(".node").forEach(el => el.classList.toggle("selected", [...edge.sourceNodeIds,...edge.targetNodeIds].includes(el.dataset.nodeId)));
   $("#details").innerHTML = `<p class="eyebrow">Edge · ${edge.edgeId}</p><h2>${contentLabel(edge.label)}</h2>
     <dl class="detail-grid"><dt>${t("flowLabel")}</dt><dd>${edge.flowType} / ${edge.direction}</dd><dt>${t("source")}</dt><dd>${edge.sourceNodeIds.join(", ")}</dd><dt>${t("target")}</dt><dd>${edge.targetNodeIds.join(", ") || t("terminalOutput")}</dd><dt>${t("confidence")}</dt><dd>${edge.evidence.confidence}</dd><dt>${t("sources")}</dt><dd>${edge.evidence.paperCodes.join(", ")}</dd></dl>
@@ -190,10 +182,27 @@ function selectEdge(edgeId) {
     <h3>${t("epcisEvents")} (${events.length})</h3>${events.map(event=>`<article class="event-card"><h3>${event.eventID.replace("urn:placeholder:","")} · ${event.type}</h3><span class="pill">${event.bizStep || t("noBizStep")}</span><span class="pill">${event.action || t("noAction")}</span><pre>${escapeHtml(JSON.stringify(event,null,2))}</pre></article>`).join("")}`;
 }
 
+function selectClosedLoop() {
+  state.selected = {type:"route", id:"closed-loop-recycling"};
+  const edgeIds = ["E16", "E02"], nodeIds = ["N15", "N02", "N03"];
+  const routeEdges = edgeIds.map(id => state.edges.find(edge => edge.edgeId === id));
+  $("#flowFilter").value = "all";
+  $("#eventFilter").value = "all";
+  document.querySelectorAll(".dimmed").forEach(el => el.classList.remove("dimmed"));
+  document.querySelectorAll(".edge-line,.edge-label").forEach(el => el.classList.toggle("selected", edgeIds.includes(el.dataset.edgeId)));
+  document.querySelectorAll(".node").forEach(el => el.classList.toggle("selected", nodeIds.includes(el.dataset.nodeId)));
+  $("#closedLoopButton").classList.add("active");
+  $("#details").innerHTML = `<p class="eyebrow">${t("closedLoop")}</p><h2>${t("loopTitle")}</h2><p>${t("loopHelp")}</p>${routeEdges.map((edge,index) => {
+    const event = eventsForEdge(edge)[0];
+    return `<article class="route-step"><span class="step-number">${index + 1}</span><div><h3>${contentLabel(edge.label)}</h3><p>${edge.sourceNodeIds.join(", ")} → ${edge.targetNodeIds.join(", ")} · ${event.type} · ${event.eventID.replace("urn:placeholder:", "")}</p><pre>${escapeHtml(JSON.stringify(edge.products,null,2))}</pre></div></article>`;
+  }).join("")}`;
+}
+
 function applyFilters() {
   const flow = $("#flowFilter").value, type = $("#eventFilter").value;
   const visible = state.edges.filter(edge => (flow === "all" || edge.direction === flow) && (type === "all" || eventsForEdge(edge).some(event => event.type === type)));
   document.querySelectorAll(".edge-line").forEach(el => el.classList.toggle("dimmed", !visible.some(edge => edge.edgeId === el.dataset.edgeId)));
+  document.querySelectorAll(".edge-label").forEach(el => el.classList.toggle("dimmed", !visible.some(edge => edge.edgeId === el.dataset.edgeId)));
   const nodeIds = new Set(visible.flatMap(edge => [...edge.sourceNodeIds,...edge.targetNodeIds]));
   document.querySelectorAll(".node").forEach(el => el.classList.toggle("dimmed", !nodeIds.has(el.dataset.nodeId)));
 }
@@ -201,22 +210,16 @@ function applyFilters() {
 function resetSelection() {
   state.selected = null; $("#flowFilter").value="all"; $("#eventFilter").value="all";
   document.querySelectorAll(".selected,.dimmed").forEach(el => el.classList.remove("selected","dimmed"));
+  $("#closedLoopButton").classList.remove("active");
   $("#details").innerHTML = emptyDetails();
 }
 
 function escapeHtml(value) { return value.replace(/[&<>]/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[char])); }
 
-$("#fileLoader").addEventListener("change", event => {
-  loadLocalFiles(event.target.files).catch(error => {
-    $("#status").textContent = t("offlineError");
-    $("#details").innerHTML = `<h2>${t("filesFailed")}</h2><pre>${escapeHtml(String(error))}</pre><p>${t("chooseThree")}</p>`;
-  });
-});
-
 $("#languageSelect").addEventListener("change", event => setLanguage(event.target.value));
 setLanguage("en");
 
 loadData().catch(error => {
-  state.mode = "offlineReady"; updateStatus();
-  $("#details").innerHTML = `<p class="eyebrow">${t("serverlessUse")}</p><h2>${t("chooseFiles")}</h2><p>${t("serverlessInstructions")}</p><ul><li>map-nodes.json</li><li>map-edges.json</li><li>tshirt-lifecycle.jsonld</li></ul><p>${t("dataFolder")}</p><details><summary>${t("technicalError")}</summary><pre>${escapeHtml(String(error))}</pre></details>`;
+  $("#status").textContent = t("dataLoadError");
+  $("#details").innerHTML = `<h2>${t("dataLoadError")}</h2><details><summary>${t("technicalError")}</summary><pre>${escapeHtml(String(error))}</pre></details>`;
 });

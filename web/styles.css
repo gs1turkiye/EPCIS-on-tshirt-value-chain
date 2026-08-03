@@ -27,12 +27,13 @@ main { padding: 18px; }
 .toolbar label { display: grid; gap: 4px; color: var(--muted); font-size: 12px; font-weight: 650; }
 select, button { font: inherit; }
 select, #resetButton { min-height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); padding: 6px 10px; }
-#resetButton { cursor: pointer; }
-.offline-loader { padding-left: 12px; border-left: 1px solid var(--line); }
-.offline-loader input { display: block; max-width: 220px; color: var(--ink); font-size: 11px; }
+#resetButton, .loop-button { min-height: 36px; cursor: pointer; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font: inherit; }
+.loop-button { border-color: #27816a; background: #e2f3ed; color: #145a48; font-weight: 750; }
+.loop-button:hover, .loop-button:focus-visible, .loop-button.active { outline: none; box-shadow: 0 0 0 3px rgba(39,129,106,.18); background: #cde9df; }
 .legend { margin-left: auto; color: var(--muted); font-size: 12px; }
 .legend i { display: inline-block; width: 18px; height: 3px; margin: 0 4px 3px 10px; background: var(--blue); }
 .legend .reverse { background: var(--orange); }
+.legend .loop { background: #27816a; }
 .legend .terminal { background: var(--red); }
 .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; min-height: 70vh; }
 .map-wrap { position: relative; overflow: auto; min-height: 680px; border: 1px solid var(--line); border-radius: 14px; background-color: #fbfaf5; background-image: linear-gradient(to right, rgba(23,107,80,.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(23,107,80,.08) 1px, transparent 1px); background-size: var(--cell-w) var(--cell-h); }
@@ -41,10 +42,14 @@ select, #resetButton { min-height: 36px; border: 1px solid var(--line); border-r
 .edge-hit { pointer-events: stroke; cursor: pointer; stroke: transparent; stroke-width: 15; fill: none; }
 .edge-line { fill: none; stroke: var(--blue); stroke-width: 3; marker-end: url(#arrowForward); }
 .edge-line.reverse, .edge-line.circular-return, .edge-line.branching, .edge-line.downcycling { stroke: var(--orange); marker-end: url(#arrowReverse); }
+.edge-line.closed-loop { stroke: #27816a; stroke-width: 4; marker-end: url(#arrowLoop); }
 .edge-line.terminal { stroke: var(--red); stroke-dasharray: 7 5; marker-end: url(#arrowTerminal); }
 .edge-line.dimmed { opacity: .09; }
 .edge-line.selected { stroke-width: 6; filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
 .junction { fill: var(--orange); stroke: #fff; stroke-width: 2; pointer-events: none; }
+.edge-label { fill: #145a48; font-size: 11px; font-weight: 800; paint-order: stroke; stroke: #fbfaf5; stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
+.edge-label.dimmed { opacity: .09; }
+.edge-label.selected { font-size: 13px; }
 .node { position: absolute; width: 158px; min-height: 98px; transform: translate(-50%,-50%); border: 1px solid #bfcac4; border-radius: 12px; padding: 10px; background: rgba(255,253,247,.97); color: var(--ink); text-align: left; box-shadow: 0 4px 14px rgba(24,45,36,.08); cursor: pointer; }
 .node:hover, .node:focus-visible, .node.selected { border-color: var(--green); outline: none; box-shadow: 0 0 0 3px rgba(23,107,80,.18), 0 6px 18px rgba(24,45,36,.14); }
 .node.dimmed { opacity: .18; }
@@ -59,6 +64,9 @@ aside h2 { font-size: 20px; }
 .detail-grid dd { margin: 0; overflow-wrap: anywhere; font-weight: 650; }
 .event-card { margin: 12px 0; padding: 10px; border-left: 3px solid var(--blue); background: #f3f6f4; }
 .event-card h3 { margin: 0 0 4px; font-size: 13px; }
+.route-step { display: grid; grid-template-columns: 28px 1fr; gap: 10px; margin: 14px 0; padding: 12px; border-left: 4px solid #27816a; border-radius: 8px; background: #eef7f3; }
+.route-step h3, .route-step p { margin: 0 0 6px; }
+.step-number { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #27816a; color: white; font-weight: 800; }
 pre { overflow: auto; max-height: 340px; padding: 11px; border-radius: 8px; background: #17211d; color: #eef6f1; font: 10px/1.45 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 .pill { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 99px; background: #e7eeea; font-size: 10px; font-weight: 750; }
 @media (max-width: 900px) { header { flex-wrap: wrap; } .header-actions { width: 100%; justify-content: space-between; } .workspace { grid-template-columns: 1fr; } aside { max-height: none; } .legend { width: 100%; margin-left: 0; } }

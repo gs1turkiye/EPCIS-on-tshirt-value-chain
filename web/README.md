@@ -1,15 +1,12 @@
-# Lokal web prototipi
+# Web prototype
 
-Uygulama dış bağımlılık kullanmaz. Workspace kökünden HTTP sunucusu başlatılmalıdır; `index.html` dosyasını doğrudan açmak tarayıcının yerel `fetch` güvenlik kuralı nedeniyle veri yükleyemez.
+Uygulama dış bağımlılık kullanmaz. Canlı sürüm GitHub Pages üzerinden yayımlanır:
 
-## Admin izni olmadan, sunucusuz kullanım
+`https://gs1turkiye.github.io/EPCIS-on-tshirt-value-chain/`
 
-1. `web/index.html` dosyasını çift tıklayarak tarayıcıda açın.
-2. Üstteki **Sunucusuz kullanım** dosya alanına basın.
-3. `data` klasörüne gidin.
-4. `map-nodes.json`, `map-edges.json` ve `tshirt-lifecycle.jsonld` dosyalarının üçünü aynı anda seçin.
+## Veri içe aktarma kararı
 
-Tarayıcı dosyaları `FileReader` ile yalnız yerel bellekte okur. Port açılmaz, localhost sunucusu çalışmaz ve veri ağa gönderilmez.
+Önceki sunucusuz dosya seçici kaldırılmıştır. Bu kontrol yalnız sabit adlara ve mevcut veri şemasına sahip üç dosyayı kabul ettiği için genel amaçlı bir harita içe aktarma özelliği değildi. Gelecekte içe aktarma gerekirse açık bir şema sürümü, doğrulama ve kullanıcıya yönelik hata raporu ile ayrı bir özellik olarak tasarlanmalıdır.
 
 ## HTTP ile kullanım
 
@@ -30,3 +27,5 @@ Ardından tarayıcıda:
 - `data/tshirt-lifecycle.jsonld`
 
 Node seçimi aktör, ürün, tier, kanıt ve placeholder kimlikleri gösterir. Edge seçimi kaynak/hedef node'ları, ürün-miktar verilerini ve ilgili tam EPCIS event JSON-LD kayıtlarını gösterir. Çoklu giriş/çıkışlar ortak junction üzerinden hyperedge olarak çizilir.
+
+`Closed-loop recycling` kontrolü, `E16` tekstilden life geri dönüşüm ile `E02` geri dönüştürülmüş liften iplik üretimi olaylarını tek rota olarak vurgular.

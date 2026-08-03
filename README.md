@@ -9,17 +9,13 @@ An evidence-backed, machine-readable map of the actors, product states and EPCIS
 - ObjectEvent, AggregationEvent, TransactionEvent and TransformationEvent examples
 - Placeholder identifiers such as `GTIN-1`, `GLN-1` and `SSCC-1`
 - English-first web interface with optional Turkish UI controls
-- Serverless/offline data loading for environments where localhost is unavailable
+- Automatic deployment as a static GitHub Pages site
 
-## Run without a server
+## Live site
 
-1. Open `web/index.html` in a browser.
-2. Under **Serverless use**, select these three files from `data/` in one operation:
-   - `map-nodes.json`
-   - `map-edges.json`
-   - `tshirt-lifecycle.jsonld`
+Open the deployed map at <https://gs1turkiye.github.io/EPCIS-on-tshirt-value-chain/>.
 
-The files are read locally by the browser and are not uploaded anywhere.
+The previous fixed three-file serverless loader has been removed. A future general-purpose import feature would require a versioned input schema, validation and actionable error reporting.
 
 ## Repository structure
 

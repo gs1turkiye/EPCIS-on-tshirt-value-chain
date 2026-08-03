@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://ref.gs1.org/standards/epcis/epcis-context.jsonld"
+  ],
+  "type": "EPCISDocument",
+  "schemaVersion": "2.0",
+  "creationDate": "2026-08-03T09:00:00.000Z",
+  "epcisBody": {
+    "eventList": [
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-03T11:00:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "epcList": [
+          "urn:placeholder:GTIN-1:SERIAL-1"
+        ],
+        "action": "OBSERVE",
+        "bizStep": "shipping",
+        "disposition": "in_transit",
+        "readPoint": {
+          "id": "urn:placeholder:GLN-6:READPOINT-1"
+        },
+        "bizLocation": {
+          "id": "urn:placeholder:GLN-6"
+        },
+        "sourceList": [
+          {
+            "type": "possessing_party",
+            "source": "urn:placeholder:GLN-6"
+          }
+        ],
+        "destinationList": [
+          {
+            "type": "possessing_party",
+            "destination": "urn:placeholder:GLN-7"
+          }
+        ]
+      }
+    ]
+  }
+}

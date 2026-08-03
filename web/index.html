@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>T-shirt Value Chain — EPCIS Map</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow" data-i18n="prototype">GS1 / EPCIS 2.0 prototype</p>
+      <h1 data-i18n="title">T-shirt value chain</h1>
+      <p class="subtitle" data-i18n="subtitle">From production and use to reuse and fibre recycling</p>
+    </div>
+    <div class="header-actions">
+      <label class="language-picker"><span data-i18n="language">Language</span>
+        <select id="languageSelect" aria-label="Language">
+          <option value="en">English</option>
+          <option value="tr">Türkçe</option>
+        </select>
+      </label>
+      <div class="status" id="status" role="status">Loading data…</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar" aria-label="Map filters" data-i18n-aria="mapFilters">
+      <label><span data-i18n="flow">Flow</span>
+        <select id="flowFilter">
+          <option value="all" data-i18n="all">All</option>
+          <option value="forward" data-i18n="forwardFlow">Forward flow</option>
+          <option value="reverse" data-i18n="reverseFlow">Reverse flow</option>
+          <option value="circular-return" data-i18n="circularReturn">Circular return</option>
+          <option value="branching" data-i18n="branching">Branching</option>
+          <option value="terminal" data-i18n="terminal">Terminal</option>
+          <option value="downcycling">Downcycling</option>
+        </select>
+      </label>
+      <label><span data-i18n="eventType">Event type</span>
+        <select id="eventFilter"><option value="all" data-i18n="all">All</option></select>
+      </label>
+      <button id="resetButton" type="button" data-i18n="clearSelection">Clear selection</button>
+      <label class="offline-loader"><span data-i18n="serverlessUse">Serverless use</span>
+        <input id="fileLoader" type="file" accept=".json,.jsonld,application/json" multiple>
+      </label>
+      <span class="legend"><i class="forward"></i> <span data-i18n="forward">forward</span> <i class="reverse"></i> <span data-i18n="reverseCircular">reverse/circular</span> <i class="terminal"></i> <span data-i18n="terminalLower">terminal</span></span>
+    </section>
+
+    <section class="workspace">
+      <div class="map-wrap" id="mapWrap" tabindex="0" aria-label="T-shirt value-chain grid map" data-i18n-aria="mapLabel">
+        <svg id="edgeLayer" aria-label="EPCIS event connections" data-i18n-aria="edgeLabel"></svg>
+        <div id="nodeLayer" class="node-layer"></div>
+      </div>
+
+      <aside id="details" aria-live="polite">
+        <p class="eyebrow">Details</p>
+        <h2>Select a node or connection</h2>
+        <p>Actor/product information, academic evidence and related EPCIS JSON-LD appear here.</p>
+      </aside>
+    </section>
+  </main>
+
+  <template id="nodeTemplate">
+    <button class="node" type="button">
+      <span class="node-id"></span>
+      <strong></strong>
+      <span class="node-product"></span>
+      <span class="node-actor"></span>
+    </button>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://ref.gs1.org/standards/epcis/epcis-context.jsonld"
+  ],
+  "type": "EPCISDocument",
+  "schemaVersion": "2.0",
+  "creationDate": "2026-08-03T09:05:00.000Z",
+  "epcisBody": {
+    "eventList": [
+      {
+        "type": "AggregationEvent",
+        "eventTime": "2026-08-03T11:05:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "parentID": "urn:placeholder:SSCC-1",
+        "childEPCs": [
+          "urn:placeholder:GTIN-1:SERIAL-1",
+          "urn:placeholder:GTIN-1:SERIAL-2"
+        ],
+        "action": "ADD",
+        "bizStep": "packing",
+        "disposition": "container_closed",
+        "readPoint": {
+          "id": "urn:placeholder:GLN-5:READPOINT-1"
+        },
+        "bizLocation": {
+          "id": "urn:placeholder:GLN-5"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+# Local academic papers; repository retains citations and evidence matrices only.
+research/*.pdf
+
+# Locally supplied standards and source documents may have redistribution limits.
+sources/**/*.pdf
+sources/**/*.doc
+sources/**/*.docx
+sources/**/*.xls
+sources/**/*.xlsx
+
+# Operating-system and editor files.
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Local server/runtime artefacts.
+node_modules/
+*.log
+.env
+.env.*
+!.env.example
+

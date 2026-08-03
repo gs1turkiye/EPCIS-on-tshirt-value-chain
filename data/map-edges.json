@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "0.1.0",
+  "status": "event-plan-ready",
+  "description": "T-shirt lifecycle node connections. Each edge contains one or more planned EPCIS events; concrete EPCIS JSON-LD is generated in the next stage.",
+  "references": {
+    "nodes": "map-nodes.json",
+    "identifiers": "placeholder-identifiers.json",
+    "evidence": "../research/actor-taxonomy.md"
+  },
+  "rules": {
+    "transportRequiresSeparateShippingAndReceiving": true,
+    "hyperedgesAllowed": true,
+    "placeholderUriPrefix": "urn:placeholder:",
+    "quantitiesAreSynthetic": true
+  },
+  "edges": [
+    {
+      "edgeId": "E01",
+      "label": "Birincil liften iplik üretimi",
+      "flowType": "transformation",
+      "direction": "forward",
+      "sourceNodeIds": ["N01"],
+      "targetNodeIds": ["N03"],
+      "products": {"inputs":[{"id":"GTIN-2:LOT-1","quantity":100,"uom":"KGM"}],"outputs":[{"id":"GTIN-3:LOT-1","quantity":92,"uom":"KGM"}]},
+      "eventPlan": [{"eventRef":"EVENT-01","eventType":"TransformationEvent","bizStep":"commissioning","bizLocation":"GLN-3"}],
+      "evidence": {"paperCodes":["P2","P3","P4"],"confidence":"confirmed"}
+    },
+    {
+      "edgeId": "E02",
+      "label": "Geri dönüştürülmüş liften iplik üretimi",
+      "flowType": "transformation",
+      "direction": "circular-return",
+      "sourceNodeIds": ["N02"],
+      "targetNodeIds": ["N03"],
+      "products": {"inputs":[{"id":"GTIN-5:LOT-1","quantity":6,"uom":"KGM"}],"outputs":[{"id":"GTIN-3:LOT-2","quantity":5.4,"uom":"KGM"}]},
+      "eventPlan": [{"eventRef":"EVENT-02","eventType":"TransformationEvent","bizStep":"commissioning","bizLocation":"GLN-3"}],
+      "evidence": {"paperCodes":["P1","P2","P3","P4"],"confidence":"confirmed"}
+    },
+    {
+      "edgeId": "E03",
+      "label": "İplikten kumaş üretimi",
+      "flowType": "transformation",
+      "direction": "forward",
+      "sourceNodeIds": ["N03"],
+      "targetNodeIds": ["N04"],
+      "products": {"inputs":[{"id":"GTIN-3:LOT-1","quantity":92,"uom":"KGM"}],"outputs":[{"id":"GTIN-4:LOT-1","quantity":88,"uom":"KGM"}]},
+      "eventPlan": [{"eventRef":"EVENT-03","eventType":"TransformationEvent","bizStep":"commissioning","bizLocation":"GLN-4"}],
+      "evidence": {"paperCodes":["P1","P2","P3","P4"],"confidence":"confirmed"}
+    },
+    {
+      "edgeId": "E04",
+      "label": "Kumaştan t-shirt üretimi",
+      "flowType": "transformation",
+      "direction": "forward",
+      "sourceNodeIds": ["N04"],
+      "targetNodeIds": ["N05"],
+      "products": {"inputs":[{"id":"GTIN-4:LOT-1","quantity":25,"uom":"KGM"},{"id":"GTIN-3:LOT-1","quantity":0.5,"uom":"KGM"}],"outputs":[{"id":"GTIN-1:LOT-1","quantity":100,"uom":"EA"},{"id":"GTIN-11:LOT-1","quantity":2,"uom":"KGM"}]},
+      "eventPlan": [{"eventRef":"EVENT-04","eventType":"TransformationEvent","bizStep":"commissioning","bizLocation":"GLN-5"}],
+      "evidence": {"paperCodes":["P2","P3","P4"],"confidence":"confirmed"}
+    },
+    {
+      "edgeId": "E05",
+      "label": "Ürünlerin marka siparişine bağlanması",
+      "flowType": "business-transaction",
+      "direction": "forward",
+      "sourceNodeIds": ["N05"],
+      "targetNodeIds": ["N06"],
+      "products": {"objects":[{"id":"GTIN-1:LOT-1","quantity":100,"uom":"EA"}],"transaction":"PO-1"},
+      "eventPlan": [{"eventRef":"EVENT-05","eventType":"TransactionEvent","action":"ADD","bizStep":"accepting","bizLocation":"GLN-5"}],
+      "evidence": {"paperCodes":["P2","P4"],"confidence":"inferred"}
+    },
+    {
+      "edgeId": "E06",
+      "label": "T-shirtlerin koliye paketlenmesi",
+      "flowType": "aggregation",
+      "direction": "forward",
+      "sourceNodeIds": ["N05"],
+      "targetNodeIds": ["N07"],
+      "products": {"parent":"SSCC-1","children":[{"id":"GTIN-1:LOT-1","quantity":100,"uom":"EA"}]},
+      "eventPlan": [
+        {"eventRef":"EVENT-06A","eventType":"AggregationEvent","action":"ADD","bizStep":"packing","bizLocation":"GLN-5"},
+        {"eventRef":"EVENT-06B","eventType":"ObjectEvent","action":"OBSERVE","bizStep":"shipping","bizLocation":"GLN-5","source":"GLN-5","destination":"GLN-7"},
+        {"eventRef":"EVENT-06C","eventType":"ObjectEvent","action":"OBSERVE","bizStep":"receiving","bizLocation":"GLN-7","source":"GLN-5","destination":"GLN-7"}
+      ],
+      "evidence": {"paperCodes":["P1","P2","P4"],"confidence":"confirmed"}
+    },
+    {
+      "edgeId": "E07",
+      "label": "Markanın dağıtım tahsisi",
+      "flowType": "business-transaction",
+      "direction": "forward",
+      "sourceNodeIds": ["N06"],
+      "targetNodeIds": ["N07"],
+      "products": {"objects":[{"id":"SSCC-1","quantity":1,"uom":"EA"}],"transaction":"PO-1"},
+      "eventPlan": [{"eventRef":"EVENT-07","eventType":"TransactionEvent","action":"ADD","bizStep":"accepting","bizLocation":"GLN-7"}],
+      "evidence": {"paperCodes":["P2","P4"],"confidence":"inferred"}
+    },
+    {
+      "edgeId": "E08",
+      "label": "Dağıtım merkezinden mağazaya sevkiyat",
+      "flowType": "transport",
+      "direction": "forward",
+      "sourceNodeIds": ["N07"],
+      "targetNodeIds": ["N08"],
+      "products": {"objects":[{"id":"SSCC-1","quantity":1,"uom":"EA"}]},
+      "eventPlan": [
+        {"eventRef":"EVENT-08A","eventType":"ObjectEvent","action":"OBSERVE","bizStep":"shipping","bizLocation":"GLN-7","source":"GLN-7","destination":"GLN-8"},
+        {"eventRef":"EVENT-08B","eventType":"ObjectEvent","action":"OBSERVE","bizStep":"receiving","bizLocation":"GLN-8","source":"GLN-7","destination":"GLN-8"},
+        {"eventRef":"EVENT-08C","eventType":"AggregationEvent","action":"DELETE","bizStep":"unpacking","bizLocation":"GLN-8"}
+      ],
+      "evidence": {"paperCodes":["P1","P2","P4"],"confidence":"confirmed"}
+    },
+    {
+      "edgeId": "E09",
+      "label": "T-shirtün tüketiciye satışı",
+      "flowType": "custody-and-ownership-transfer",
+      "direction": "forward",
+      "sourceNodeIds": ["N08"],
+      "targetNodeIds": ["N09"],
+      "products": {"objects":[{"id":"GTIN-1:SERIAL-1","quantity":1,"uom":"EA"}]},
+      "eventPlan": [{"eventRef":"EVENT-09","eventType":"ObjectEvent","action":"OBSERVE","bizStep":"retail_selling","bizLocation":"GLN-8","source":"GLN-8","destination":"GLN-9"}],
+      "evidence": {"paperCodes":["P1","P2","P3","P4"],"confidence":"confirmed"}
+    },
+    {
+      "edgeId": "E10",
+      "label": "Kullanım sonu t-shirtün toplama noktasına bırakılması",
+      "flowType": "reverse-collection",
+      "direction": "reverse",
+      "sourceNodeIds": ["N09"],
+      "targetNodeIds": ["N10"],
+      "products": {"objects":[{"id":"GTIN-1:SERIAL-1","quantity":1,"uom":"EA"}]},
+      "eventPlan": [{"eventRef":"EVENT-10","eventType":"ObjectEvent","action":"OBSERVE","bizStep":"collecting","bizLocation":"GLN-10","source":"GLN-9","destination":"GLN-10"}],
+      "evidence": {"paperCodes":["P1","P2","P3","P4"],"confidence":"confirmed"}
+    },
+    {
+      "edgeId": "E11",
+      "label": "Toplanan tekstillerin operatöre aktarılması",
+      "flowType": "transport",
+      "direction": "reverse",
+      "sourceNodeIds": ["N10"],
+      "targetNodeIds": ["N11"],
+      "products": {"objects":[{"id":"GTIN-6:LOT-1","quantity":100,"uom":"EA"}]},
+      "eventPlan": [
+        {"eventRef":"EVENT-11A","eventType":"ObjectEvent","action":"OBSERVE","bizStep":"shipping","bizLocation":"GLN-10","source":"GLN-10","destination":"GLN-11"},
+        {"eventRef":"EVENT-11B","eventType":"ObjectEvent","action":"OBSERVE","bizStep":"receiving","bizLocation":"GLN-11","source":"GLN-10","destination":"GLN-11"}
+      ],
+      "evidence": {"paperCodes":["P1","P2","P3","P4"],"confidence":"confirmed"}
+    },
+    {
+      "edgeId": "E12",
+      "label": "Toplanan tekstillerin ilk ayırmaya sevki",
+      "flowType": "transport",
+      "direction": "reverse",
+      "sourceNodeIds": ["N11"],
+      "targetNodeIds": ["N12"],
+      "products": {"objects":[{"id":"GTIN-6:LOT-1","quantity":100,"uom":"EA"}]},
+      "eventPlan": [
+        {"eventRef":"EVENT-12A","eventType":"ObjectEvent","action":"OBSERVE","bizStep":"shipping","bizLocation":"GLN-11","source":"GLN-11","destination":"GLN-12"},
+        {"eventRef":"EVENT-12B","eventType":"ObjectEvent","action":"OBSERVE","bizStep":"receiving","bizLocation":"GLN-12","source":"GLN-11","destination":"GLN-12"}
+      ],
+      "evidence": {"paperCodes":["P1","P2","P3","P4"],"confidence":"confirmed"}
+    },
+    {
+      "edgeId": "E13",
+      "label": "İlk kalite ayırması",
+      "flowType": "split-transformation",
+      "direction": "branching",
+      "sourceNodeIds": ["N12"],
+      "targetNodeIds": ["N13","N14"],
+      "products": {"inputs":[{"id":"GTIN-6:LOT-1","quantity":100,"uom":"EA"}],"outputs":[{"id":"GTIN-7:LOT-1","quantity":55,"uom":"EA","targetNodeId":"N13"},{"id":"GTIN-8:LOT-1","quantity":40,"uom":"EA","targetNodeId":"N14"},{"id":"GTIN-10:LOT-1","quantity":3,"uom":"EA","nextEdgeId":"E18"},{"id":"GTIN-10:LOT-2","quantity":2,"uom":"EA","nextEdgeId":"E19"}]},
+      "eventPlan": [{"eventRef":"EVENT-13","eventType":"TransformationEvent","bizStep":"urn:placeholder:BIZSTEP-SORTING","bizLocation":"GLN-12"}],
+      "evidence": {"paperCodes":["P1","P2","P3","P4"],"confidence":"confirmed"}
+    },
+    {
+      "edgeId": "E14",
+      "label": "İkinci el satış ve yeniden kullanım",
+      "flowType": "custody-and-ownership-transfer",
+      "direction": "circular-return",
+      "sourceNodeIds": ["N13"],
+      "targetNodeIds": ["N09"],
+      "products": {"objects":[{"id":"GTIN-7:SERIAL-1","quantity":1,"uom":"EA"}]},
+      "eventPlan": [{"eventRef":"EVENT-14","eventType":"ObjectEvent","action":"OBSERVE","bizStep":"retail_selling","bizLocation":"GLN-13","source":"GLN-13","destination":"GLN-9"}],
+      "evidence": {"paperCodes":["P1","P2","P3","P4"],"confidence":"confirmed"}
+    },
+    {
+      "edgeId": "E15",
+      "label": "Malzeme ve kalite fraksiyonlarına uzman ayırma",
+      "flowType": "split-transformation",
+      "direction": "branching",
+      "sourceNodeIds": ["N14"],
+      "targetNodeIds": ["N15","N16"],
+      "products": {"inputs":[{"id":"GTIN-8:LOT-1","quantity":40,"uom":"EA"}],"outputs":[{"id":"GTIN-8:LOT-2","quantity":30,"uom":"EA","targetNodeId":"N15"},{"id":"GTIN-8:LOT-3","quantity":7,"uom":"EA","targetNodeId":"N16"},{"id":"GTIN-10:LOT-3","quantity":2,"uom":"EA","nextEdgeId":"E18"},{"id":"GTIN-10:LOT-4","quantity":1,"uom":"EA","nextEdgeId":"E19"}]},
+      "eventPlan": [{"eventRef":"EVENT-15","eventType":"TransformationEvent","bizStep":"urn:placeholder:BIZSTEP-SORTING","bizLocation":"GLN-14"}],
+      "evidence": {"paperCodes":["P1","P2","P3","P4"],"confidence":"confirmed"}
+    },
+    {
+      "edgeId": "E16",
+      "label": "Tekstilden life geri dönüşüm",
+      "flowType": "transformation",
+      "direction": "circular-return",
+      "sourceNodeIds": ["N15"],
+      "targetNodeIds": ["N02"],
+      "products": {"inputs":[{"id":"GTIN-8:LOT-2","quantity":30,"uom":"EA"}],"outputs":[{"id":"GTIN-5:LOT-1","quantity":6,"uom":"KGM"}]},
+      "eventPlan": [{"eventRef":"EVENT-16","eventType":"TransformationEvent","bizStep":"commissioning","bizLocation":"GLN-15"}],
+      "evidence": {"paperCodes":["P1","P2","P3","P4"],"confidence":"confirmed"}
+    },
+    {
+      "edgeId": "E17",
+      "label": "Tekstil atığının düşük değerli ürüne dönüştürülmesi",
+      "flowType": "transformation",
+      "direction": "downcycling",
+      "sourceNodeIds": ["N16"],
+      "targetNodeIds": [],
+      "terminalOutput": true,
+      "products": {"inputs":[{"id":"GTIN-8:LOT-3","quantity":7,"uom":"EA"}],"outputs":[{"id":"GTIN-9:LOT-1","quantity":1.2,"uom":"KGM"}]},
+      "eventPlan": [{"eventRef":"EVENT-17","eventType":"TransformationEvent","bizStep":"commissioning","bizLocation":"GLN-16"}],
+      "evidence": {"paperCodes":["P1","P2","P3","P4"],"confidence":"confirmed"}
+    },
+    {
+      "edgeId": "E18",
+      "label": "Geri kazanılamayan tekstilin yakılması",
+      "flowType": "terminal-disposition",
+      "direction": "terminal",
+      "sourceNodeIds": ["N12","N14"],
+      "targetNodeIds": ["N17"],
+      "products": {"objects":[{"id":"GTIN-10","quantity":5,"uom":"EA"}]},
+      "eventPlan": [{"eventRef":"EVENT-18","eventType":"ObjectEvent","action":"DELETE","bizStep":"destroying","bizLocation":"GLN-17","disposition":"destroyed"}],
+      "evidence": {"paperCodes":["P1","P3","P4"],"confidence":"confirmed"}
+    },
+    {
+      "edgeId": "E19",
+      "label": "Geri kazanılamayan tekstilin düzenli depolanması",
+      "flowType": "terminal-disposition",
+      "direction": "terminal",
+      "sourceNodeIds": ["N12","N14"],
+      "targetNodeIds": ["N18"],
+      "products": {"objects":[{"id":"GTIN-10","quantity":3,"uom":"EA"}]},
+      "eventPlan": [{"eventRef":"EVENT-19","eventType":"ObjectEvent","action":"OBSERVE","bizStep":"urn:placeholder:BIZSTEP-LANDFILLING","bizLocation":"GLN-18","disposition":"disposed"}],
+      "evidence": {"paperCodes":["P1","P3","P4"],"confidence":"confirmed"}
+    }
+  ]
+}

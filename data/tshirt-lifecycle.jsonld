@@ -251,7 +251,7 @@
           {"epcClass":"urn:placeholder:GTIN-10:LOT-1","quantity":3,"uom":"EA"},
           {"epcClass":"urn:placeholder:GTIN-10:LOT-2","quantity":2,"uom":"EA"}
         ],
-        "bizStep": "urn:placeholder:BIZSTEP-SORTING",
+        "bizStep": "urn:placeholder:gap:bizstep:sorting",
         "disposition": "active",
         "readPoint": {"id":"urn:placeholder:GLN-12:READPOINT-2"},
         "bizLocation": {"id":"urn:placeholder:GLN-12"}
@@ -282,7 +282,7 @@
           {"epcClass":"urn:placeholder:GTIN-10:LOT-3","quantity":2,"uom":"EA"},
           {"epcClass":"urn:placeholder:GTIN-10:LOT-4","quantity":1,"uom":"EA"}
         ],
-        "bizStep": "urn:placeholder:BIZSTEP-SORTING",
+        "bizStep": "urn:placeholder:gap:bizstep:sorting",
         "disposition": "active",
         "readPoint": {"id":"urn:placeholder:GLN-14:READPOINT-1"},
         "bizLocation": {"id":"urn:placeholder:GLN-14"}
@@ -330,7 +330,7 @@
         "eventTimeZoneOffset": "+03:00",
         "quantityList": [{"epcClass":"urn:placeholder:GTIN-10","quantity":3,"uom":"EA"}],
         "action": "OBSERVE",
-        "bizStep": "urn:placeholder:BIZSTEP-LANDFILLING",
+        "bizStep": "urn:placeholder:gap:bizstep:landfilling",
         "disposition": "disposed",
         "readPoint": {"id":"urn:placeholder:GLN-18:READPOINT-1"},
         "bizLocation": {"id":"urn:placeholder:GLN-18"}

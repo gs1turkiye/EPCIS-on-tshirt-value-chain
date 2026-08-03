@@ -168,7 +168,7 @@
       "sourceNodeIds": ["N12"],
       "targetNodeIds": ["N13","N14"],
       "products": {"inputs":[{"id":"GTIN-6:LOT-1","quantity":100,"uom":"EA"}],"outputs":[{"id":"GTIN-7:LOT-1","quantity":55,"uom":"EA","targetNodeId":"N13"},{"id":"GTIN-8:LOT-1","quantity":40,"uom":"EA","targetNodeId":"N14"},{"id":"GTIN-10:LOT-1","quantity":3,"uom":"EA","nextEdgeId":"E18"},{"id":"GTIN-10:LOT-2","quantity":2,"uom":"EA","nextEdgeId":"E19"}]},
-      "eventPlan": [{"eventRef":"EVENT-13","eventType":"TransformationEvent","bizStep":"urn:placeholder:BIZSTEP-SORTING","bizLocation":"GLN-12"}],
+      "eventPlan": [{"eventRef":"EVENT-13","eventType":"TransformationEvent","bizStep":"urn:placeholder:gap:bizstep:sorting","bizLocation":"GLN-12"}],
       "evidence": {"paperCodes":["P1","P2","P3","P4"],"confidence":"confirmed"}
     },
     {
@@ -190,7 +190,7 @@
       "sourceNodeIds": ["N14"],
       "targetNodeIds": ["N15","N16"],
       "products": {"inputs":[{"id":"GTIN-8:LOT-1","quantity":40,"uom":"EA"}],"outputs":[{"id":"GTIN-8:LOT-2","quantity":30,"uom":"EA","targetNodeId":"N15"},{"id":"GTIN-8:LOT-3","quantity":7,"uom":"EA","targetNodeId":"N16"},{"id":"GTIN-10:LOT-3","quantity":2,"uom":"EA","nextEdgeId":"E18"},{"id":"GTIN-10:LOT-4","quantity":1,"uom":"EA","nextEdgeId":"E19"}]},
-      "eventPlan": [{"eventRef":"EVENT-15","eventType":"TransformationEvent","bizStep":"urn:placeholder:BIZSTEP-SORTING","bizLocation":"GLN-14"}],
+      "eventPlan": [{"eventRef":"EVENT-15","eventType":"TransformationEvent","bizStep":"urn:placeholder:gap:bizstep:sorting","bizLocation":"GLN-14"}],
       "evidence": {"paperCodes":["P1","P2","P3","P4"],"confidence":"confirmed"}
     },
     {
@@ -235,7 +235,7 @@
       "sourceNodeIds": ["N12","N14"],
       "targetNodeIds": ["N18"],
       "products": {"objects":[{"id":"GTIN-10","quantity":3,"uom":"EA"}]},
-      "eventPlan": [{"eventRef":"EVENT-19","eventType":"ObjectEvent","action":"OBSERVE","bizStep":"urn:placeholder:BIZSTEP-LANDFILLING","bizLocation":"GLN-18","disposition":"disposed"}],
+      "eventPlan": [{"eventRef":"EVENT-19","eventType":"ObjectEvent","action":"OBSERVE","bizStep":"urn:placeholder:gap:bizstep:landfilling","bizLocation":"GLN-18","disposition":"disposed"}],
       "evidence": {"paperCodes":["P1","P3","P4"],"confidence":"confirmed"}
     }
   ]

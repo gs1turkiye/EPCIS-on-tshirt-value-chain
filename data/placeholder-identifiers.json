@@ -44,7 +44,7 @@
     {"placeholder":"SERIAL-1","uri":"urn:placeholder:SERIAL-1","entity":"First t-shirt serial qualifier","kind":"serial"},
     {"placeholder":"SERIAL-2","uri":"urn:placeholder:SERIAL-2","entity":"Second t-shirt serial qualifier","kind":"serial"},
     {"placeholder":"PO-1","uri":"urn:placeholder:PO-1","entity":"Purchase order","kind":"business_transaction"},
-    {"placeholder":"BIZSTEP-SORTING","uri":"urn:placeholder:BIZSTEP-SORTING","entity":"Textile sorting extension business step","kind":"extension_vocabulary"},
-    {"placeholder":"BIZSTEP-LANDFILLING","uri":"urn:placeholder:BIZSTEP-LANDFILLING","entity":"Textile landfill placement extension business step","kind":"extension_vocabulary"}
+    {"placeholder":"GAP-BIZSTEP-SORTING","uri":"urn:placeholder:gap:bizstep:sorting","entity":"Textile sorting extension business step","kind":"extension_vocabulary","status":"gap","derived":true,"cbvMatch":null,"reason":"No process-specific textile sorting business step exists in CBV 2.0."},
+    {"placeholder":"GAP-BIZSTEP-LANDFILLING","uri":"urn:placeholder:gap:bizstep:landfilling","entity":"Textile landfill placement extension business step","kind":"extension_vocabulary","status":"gap","derived":true,"cbvMatch":null,"reason":"No process-specific landfilling business step exists in CBV 2.0."}
   ]
 }

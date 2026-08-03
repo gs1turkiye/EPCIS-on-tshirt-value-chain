@@ -69,4 +69,5 @@ aside h2 { font-size: 20px; }
 .step-number { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #27816a; color: white; font-weight: 800; }
 pre { overflow: auto; max-height: 340px; padding: 11px; border-radius: 8px; background: #17211d; color: #eef6f1; font: 10px/1.45 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 .pill { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 99px; background: #e7eeea; font-size: 10px; font-weight: 750; }
+.gap-badge { display: block; margin: 7px 0; padding: 7px 9px; border: 1px solid #c77b16; border-radius: 7px; background: #fff2d8; color: #7a4300; font-size: 11px; }
 @media (max-width: 900px) { header { flex-wrap: wrap; } .header-actions { width: 100%; justify-content: space-between; } .workspace { grid-template-columns: 1fr; } aside { max-height: none; } .legend { width: 100%; margin-left: 0; } }

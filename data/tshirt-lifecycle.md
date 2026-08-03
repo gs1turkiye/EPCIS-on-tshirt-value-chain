@@ -33,7 +33,7 @@ Toplam: 25 event.
 - Resmî EPCIS 2.0.1 JSON Schema doğrulaması: 2026-08-03 tarihinde sıfır hata ile tamamlandı.
 - SHACL veya GS1 Sandbox doğrulaması: henüz yapılmadı.
 
-CBV'de doğrudan tekstil ayırma veya landfill yerleştirme business-step değeri bulunmadığı için bu iki süreç sırasıyla `urn:placeholder:BIZSTEP-SORTING` ve `urn:placeholder:BIZSTEP-LANDFILLING` extension URI'leriyle tanımlanmıştır. Bunlar üretim öncesinde proje vocabulary'sinde kalıcı HTTPS URI'lerine taşınmalıdır.
+CBV'de doğrudan tekstil ayırma veya landfill yerleştirme business-step değeri bulunmadığı için bu iki süreç sırasıyla `urn:placeholder:gap:bizstep:sorting` ve `urn:placeholder:gap:bizstep:landfilling` extension URI'leriyle tanımlanmıştır. URI içindeki `gap` bölümü terimin CBV'den gelmediğini ve proje tarafından türetildiğini makinece görünür kılar. Bunlar üretim öncesinde proje vocabulary'sinde kalıcı HTTPS URI'lerine taşınmalıdır.
 
 Dosya yapısal EPCIS 2.0.1 doğrulamasını geçmiştir ve web prototipinde kullanılabilir. Placeholder kimlikler, extension vocabulary ve bekleyen SHACL/Sandbox doğrulaması nedeniyle üretim uyumlu EPCIS belgesi olarak henüz kabul edilmemelidir.
 

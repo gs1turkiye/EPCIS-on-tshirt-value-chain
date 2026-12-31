@@ -27,9 +27,28 @@ footer{padding:14px 0}footer p{margin:0;max-width:90ch}
 header{flex-wrap:wrap;align-items:start;padding:15px}.stage b{font-size:13px}#info{padding:14px}
 #intro label{flex-wrap:wrap}#intro select{max-width:100%}}
 @media print{#diagram{break-inside:avoid}header .header-actions,details{display:none}*{print-color-adjust:exact}}
-#learning{margin-bottom:20px;padding:16px 20px;background:#e6f1e9;border-left:4px solid var(--green);border-radius:0 12px 12px 0}
-#learning h2{font-size:18px;color:#124b40}
-#learning ol{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none;padding:0;margin:12px 0 0;counter-reset:goal}
-#learning li{display:flex;gap:10px;line-height:1.5;counter-increment:goal}
-#learning li::before{content:counter(goal);background:#176b50;color:white;font-weight:700;border-radius:50%;flex:0 0 23px;height:23px;text-align:center;line-height:23px;font-size:12px}
-@media(max-width:940px){#learning ol{grid-template-columns:1fr;gap:10px}#learning{padding:14px}}
+
+#passport{display:grid;grid-template-columns:34% 1fr;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:20px}
+#shirt{display:grid;place-content:center;justify-items:center;background:radial-gradient(#bbd5c9 1px,transparent 1px) 0 0/14px 14px,#e1efe6;padding:18px;font:600 12px monospace;color:#235242}
+#shirt svg{max-width:100%;filter:drop-shadow(2px 9px 7px #1d503c20)}
+#claim{padding:clamp(20px,3vw,48px)}
+#claim h2{font-size:clamp(21px,2.2vw,36px);max-width:32ch;letter-spacing:-.03em}
+#claim p:not(.eyebrow){max-width:64ch;font-size:16px}
+#fraction{display:block;font-size:clamp(38px,4.5vw,70px);letter-spacing:-.05em;color:var(--green);line-height:1.15}
+#claim button,#steps button{padding:11px 16px;background:#146449;border:1px solid #146449;color:white;font-weight:650;border-radius:8px}
+#steps{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:12px 0}
+#steps button.secondary{background:transparent;color:var(--green)}
+#claim button:hover,#steps button:hover{background:#113f34;color:white}
+#trace[hidden]{display:none}
+#info{scroll-margin:12px;margin-bottom:22px}
+#info:focus{outline:none}
+#info h2{max-width:700px}
+#info .story{font-size:16px;max-width:85ch}
+#info .math{margin:14px 0;background:#edf3ed;padding:14px;border-radius:10px}
+@media(max-width:740px){
+ #passport{grid-template-columns:1fr}
+ #shirt svg{width:145px}
+ #shirt{padding:8px 0 14px}
+ #intro label{min-width:0}
+ #steps button{width:100%}
+}

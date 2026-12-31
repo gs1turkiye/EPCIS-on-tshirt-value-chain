@@ -10,17 +10,29 @@
 </head>
 <body>
 <header>
-<div><p class="eyebrow">GS1 Türkiye / GS1 in Europe · EPCIS 2.0 · v0.2.0</p><h1 id="heading"></h1></div>
+<div><p class="eyebrow">GS1 Türkiye / GS1 in Europe · EPCIS 2.0 · v0.2.1</p><h1 id="heading"></h1></div>
 <div class="header-actions"><a id="back"></a><select id="lang" aria-label="Dil / Language"><option value="tr">Türkçe</option><option value="en">English</option></select></div>
 </header>
 <main>
-<section id="learning" aria-labelledby="learning-title">
-  <h2 id="learning-title"></h2>
-  <ol id="learning-goals"></ol>
+<section id="passport">
+  <div id="shirt">
+    <svg viewBox="0 0 300 270" aria-hidden="true" width="270">
+      <defs><linearGradient id="cotton" x2="1" y2="1"><stop stop-color="#fffef9"/><stop offset=".68" stop-color="#f4f1e8"/><stop offset="1" stop-color="#d9d9cd"/></linearGradient></defs>
+      <path fill="#abc5b9" d="M113 30 Q150 38 187 30 L150 91Z"/>
+      <path fill="url(#cotton)" stroke="#a0b7ab" d="M113 30 Q150 83 187 30 L239 51 282 110 231 139 216 117 220 244 Q150 251 80 244 L84 117 69 139 18 110 61 51Z"/>
+      <path fill="none" stroke="#c0c9be" stroke-width="2" d="M106 33 Q150 98 194 33 M80 236 Q150 243 220 236 M24 103L74 132 M276 103L226 132 M61 51 Q92 77 84 117 M239 51 Q208 77 216 117"/>
+      <path fill="#24775d" d="M174 113 Q168 92 192 88 Q197 108 174 113 M174 113 L188 93"/>
+      <path stroke="#f6f3ed" d="M174 113L187 95"/>
+    </svg>
+    <div>GTIN-5 &nbsp; / &nbsp; LOT-T01 &nbsp; / &nbsp; 200 g</div>
+  </div>
+  <div id="claim"></div>
 </section>
-<section id="intro"></section>
-<section id="diagram"></section>
-<section id="info" aria-live="polite"></section>
+<div id="trace" hidden>
+  <section id="info" tabindex="-1" aria-live="polite"></section>
+  <section id="intro"></section>
+  <section id="diagram"></section>
+</div>
 <footer id="sources"></footer>
 </main>
 </body>

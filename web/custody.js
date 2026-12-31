@@ -40,7 +40,7 @@ if (typeof module !== 'undefined') module.exports = model;
 else {
 const get = id => document.getElementById(id);
 let en = new URLSearchParams(location.search).get('lang')==='en';
-let selected=2, rate=88;
+let selected=5, rate=88;
 const t=(tr,eng)=>en?eng:tr;
 const num=n=>n.toLocaleString(t('tr-TR','en-GB'),{maximumFractionDigits:2});
 const pct=n=>en?num(100*n)+'%':'%'+num(100*n);
@@ -69,27 +69,14 @@ function render(){
   const {mass,inputs,lot,events,share,epcis,record}=model(rate);
   const names=t(['Yeni pamuk','Geri dönüştürülmüş pamuk','İplik üretimi','Dokuma A','Dokuma B','Konfeksiyon','DPP önizlemesi'],
     ['Virgin cotton','Recycled cotton','Spinning','Weaving A','Weaving B','Garment assembly','DPP preview']);
-  const recycled = 3 * rate;
-  get('learning-title').textContent = rate === 88
-    ? t('Pamuk karışımının %30’u geri dönüştürülmüş. Tişörtte bu oran neden %28,21?',
-        'The cotton blend starts at 30% recycled content. Why does the T-shirt end up at 28.21%?')
-    : t('Bu kez tişörtteki geri dönüştürülmüş pamuk oranı neden %30 kaldı?',
-        'Why does the T-shirt still contain 30% recycled cotton this time?');
-  const goals = [
-    t('Bir fabrika 700 kg yeni pamukla 300 kg geri dönüştürülmüş pamuğu karıştırıyor. Yani her 100 kg pamuğun 30 kg’ı geri dönüştürülmüş.',
-      'A mill mixes 700 kg of virgin cotton with 300 kg of recycled cotton. That gives us 30 kg of recycled cotton in every 100 kg.'),
-    t('İplik yapılırken yeni pamuğun %4’ü, geri dönüştürülmüş pamuğun '+pct((100-rate)/100)+ (rate === 88 ? '’si' : '’ü') + ' kayboluyor. Geriye 672 kg yeni pamuk ve '+kg(recycled)+' geri dönüştürülmüş pamuk kalıyor.',
-      'Spinning loses 4% of the virgin cotton and '+(100-rate)+'% of the recycled cotton. That leaves 672 kg of virgin cotton and '+kg(recycled)+' of recycled cotton.'),
-    t(kg(mass[2])+' ipliğin '+recycled+' kg’ı geri dönüştürülmüş pamuk. Bu da '+pct(share)+' ediyor. Örnekte dokuma ve dikim sırasında iki pamuk türü aynı oranda azaldığı için bu pay değişmiyor.',
-      'Of the '+kg(mass[2])+' of yarn, '+kg(recycled)+' is recycled cotton. That gives '+pct(share)+'. In this example, weaving and sewing remove equal proportions of both fibres, so the share stays the same.')
-  ];
-  get('learning-goals').replaceChildren(...goals.map(text => {
-    const item = document.createElement('li');
-    item.textContent = text;
-    return item;
-  }));
+  get('claim').innerHTML = '<p class="eyebrow">'+t('Örnek dijital ürün pasaportu · Pamuklu tişört','Example digital product passport · Cotton T-shirt')+'</p>'+
+    '<h2><span id="fraction">'+pct(share)+'</span>'+t('geri dönüştürülmüş pamuk','recycled cotton')+'</h2>'+
+    '<p>'+t('Bu tişörtün pasaportundaki oranı nasıl kontrol edebiliriz? Önce hangi kumaşların kullanıldığını bulalım. Ardından iplik ve pamuk kayıtlarına bakalım.',
+      'How can we check the claim on this T-shirt? First find the fabrics used to make it. Then follow the records back to the yarn and cotton.')+'</p>'+
+    '<button id="start">'+t('Bu beyanın kaynağını incele','Trace this claim')+' →</button>';
+  get('start').onclick=()=>visit(5);
   get('intro').innerHTML='<div><p class="eyebrow">'+t('Örnek senaryo · Kontrollü karışım','Example scenario · Controlled blending')+
-    '</p><b>'+t('1.000 kg pamuktan bir tişört partisine','From 1,000 kg of cotton to a T-shirt batch')+'</b><p class="note">'+
+    '</p><b>'+t('Üretim akışı · Pamuktan tişörte','Production flow · Cotton to T-shirt')+'</b><p class="note">'+
     t('Tişörtteki oranı kontrol etmek için kartlara tıkla. Her aşamada hangi partiden ne kadar malzeme kullanıldığını görebilirsin.',
     'Select a card to trace the figures back to the batches and quantities used at each stage.')+
     '</p></div><label>'+t('300 kg geri dönüştürülmüş pamuktan ipliğe geçen','Recycled cotton retained from 300 kg')+
@@ -105,31 +92,61 @@ function render(){
     '<button class="stage '+([2,5,6].includes(i)?'wide ':'')+(i===6?'end':'')+'" aria-pressed="'+(i===selected)+'" style="grid-column:'+columns[i]+';grid-row:'+rows[i]+'"><small>'+
     (i===6?'DPP':lot(i).split(':')[1])+'</small><b>'+name+'</b><strong>'+
     (i===6?pct(share):i===5?units:kg(mass[i]))+'</strong><span>'+caption[i]+'</span></button>').join('');
-  document.querySelectorAll('.stage').forEach((btn,i)=>btn.onclick=()=>{
-    selected=i;render();document.querySelectorAll('.stage')[i].focus({preventScroll:true});
-    if(innerWidth<=940)get('info').scrollIntoView({block:'start'});
-  });
+  document.querySelectorAll('.stage').forEach((btn,k)=>btn.onclick=()=>visit(k));
   const i=selected,j=Math.min(5,i),r=record.lots[j],event=events[j];
+  const questions=t([
+    'Yeni pamuğun ne kadarı ipliğe geçti?',
+    'Geri dönüştürülmüş pamuk nereden geldi?',
+    'Karışımdaki %30, iplikte neden '+pct(share)+' oldu?',
+    'Dokuma A hangi ipliği kullandı?',
+    'Dokuma B hangi ipliği kullandı?',
+    'Tişört hangi kumaşlardan dikildi?',
+    'Tişörtteki oran hangi kayda dayanıyor?'
+  ],[
+    'How much virgin cotton went into the yarn?',
+    'Where did the recycled cotton come from?',
+    'How did 30% in the blend become '+pct(share)+' in the yarn?',
+    'Which yarn did mill A use?', 'Which yarn did mill B use?',
+    'Which fabrics went into the T-shirt?', 'Which record supports the claim?'
+  ]);
+  if(rate===96) questions[2]=t('İplikteki oran neden %30 kaldı?','Why did the yarn retain the 30% share?');
   const facts=[
-    t('Birincil pamuk verimi her iki senaryoda da %96. 700 kg girdiden 672 kg lif ipliğe geçer.',
-      'Virgin cotton yield stays at 96%. Of 700 kg input, 672 kg goes into yarn.'),
-    t('AB dışı tüketim sonrası tekstil atığından elde edilen lif. Kaynak ve oran örnek kanıt kaydında tutulur.',
-      'Fibre from non-EU post-consumer textile waste. Origin and share are held in the example evidence record.'),
-    '700 × '+num(0.96)+' + 300 × '+num(rate/100)+' = '+kg(mass[2])+'. '+t('Geri dönüştürülmüş pay','Recycled share')+' = '+3*rate+' / '+mass[2]+' = '+pct(share)+'.',
-    t('Y01 iplik partisinin ilk tahsisi.','First allocation of yarn lot Y01.')+' 520 − 20 = 500 kg.',
-    t('Y01 partisinin kalan miktarı.','Remaining quantity of lot Y01.')+' '+mass[2]+' − 520 = '+kg(mass[2]-520)+'.',
-    t('İki kumaş partisi birleşir. Kesim kaybı 90 kg, her tişört 200 g.','Two fabric lots merge. Cutting loss is 90 kg, each T-shirt weighs 200 g.')+' '+kg(mass[5])+' → '+units+'.',
-    t('T01 partisi için örnek beyan. İplikten sonra tüm kayıpların karışımla orantılı olduğu ve ürünün yalnızca pamuktan oluştuğu varsayılır.',
-      'Illustrative claim for lot T01. All losses after spinning are proportional and the garment is assumed to be all cotton.')
+    t('V01 partisindeki 700 kg yeni pamuğun 28 kg’ı iplik üretiminde kayboldu. Kalan 672 kg, Y01 ipliğine girdi.',
+      'Spinning removed 28 kg from the 700 kg in lot V01. The remaining 672 kg went into yarn lot Y01.'),
+    t('R01 kaydı, 300 kg pamuğun AB dışında tüketim sonrası tekstil atığından elde edildiğini belirtiyor. Bunun '+3*rate+' kg’ı ipliğe geçti. Gerçek bir denetimde kaynağı doğrulamak için tedarikçinin işlem belgesi de gerekir.',
+      'R01 records 300 kg of cotton from post-consumer textile waste outside the EU. Spinning retained '+3*rate+' kg. An audit would also need the supplier’s transaction document to verify the origin.'),
+    t('İki tesis de Y01 ipliğini kullandı. Başlangıçta 1.000 kg pamuğun 300 kg’ı geri dönüştürülmüştü. '+
+      (rate===88?'Bu liflerin %12’si, yeni pamuğun ise yalnızca %4’ü kayboldu. Bu yüzden geri dönüştürülmüş pamuğun payı düştü.':'Her iki pamuk türünde de kayıp %4 oldu. Bu yüzden karışımın oranı değişmedi.'),
+      'Both mills used Y01 yarn. Initially 300 of 1,000 kg was recycled. '+(rate===88?'Spinning lost 12% of the recycled cotton but only 4% of the virgin cotton, reducing the recycled share.':'Both fibres lost 4%, so the proportion stayed the same.')),
+    t('Dokuma A, Y01 partisinden 520 kg iplik aldı. 20 kg fireden sonra elde edilen 500 kg kumaş, FA1 koduyla konfeksiyona gitti.',
+      'Mill A took 520 kg from yarn lot Y01. After 20 kg of losses, 500 kg of fabric went to assembly as FA1.'),
+    t('Dokuma B, Y01 partisinin kalan '+kg(mass[2]-520)+' ipliğini aldı. 16 kg fireden sonra '+kg(mass[4])+' kumaşı FB1 koduyla konfeksiyona gönderdi.',
+      'Mill B took the remaining '+kg(mass[2]-520)+' of Y01. After 16 kg of losses, it sent '+kg(mass[4])+' of fabric to assembly as FB1.'),
+    t('T01 üretim kaydında iki kumaş partisi var. Dokuma A’dan 500 kg, Dokuma B’den '+kg(mass[4])+' kumaş geldi. Kesimde 90 kg fire çıktı. Kalan '+kg(mass[5])+' kumaştan her biri 200 gram olan '+units+' dikildi. Şimdi bir kumaş partisi seçin.',
+      'The T01 record links two fabric lots. Mill A supplied 500 kg and mill B supplied '+kg(mass[4])+'. Cutting removed 90 kg. The remaining '+kg(mass[5])+' made '+units+' at 200 g each. Choose a fabric lot.'),
+    t('Pasaport T01 partisine bağlı. Örnekte iplikten sonraki kayıplar iki pamuk türünü aynı oranda etkiliyor. Bu yüzden iplikteki pay tişörtte de korunuyor.',
+      'The passport links to lot T01. In this example, losses after spinning affect both fibres equally, preserving the share in the T-shirt.')
   ];
-  get('info').innerHTML='<div class="row"><div><p class="eyebrow">'+(i===6?t('Bağlantılı kayıt','Linked record'):event.type)+' · '+lot(j)+'</p><h2>'+names[i]+'</h2></div><a id="download" download="coc-'+rate+'.jsonld">'+t('EPCIS JSON-LD indir ↓','Download EPCIS JSON-LD ↓')+'</a></div><p>'+facts[i]+'</p>'+
+  const previous = i===6 ? [5] : inputs[j].map(([index])=>index);
+  const action = k=>'<button data-step="'+k+'">'+names[k]+' · '+lot(k).split(':')[1]+' →</button>';
+  const steps='<div id="steps">'+previous.map(action).join('')+
+    (i<2?'<button data-step="2">'+t('İplik hesabına dön','Review yarn calculation')+'</button>':'')+
+    (i<5?'<button class="secondary" data-step="5">'+t('Kumaş seçimine dön','Choose fabric')+'</button>':'')+
+    '<button class="secondary" id="return">'+t('Pasaporta dön','Back to passport')+'</button></div>';
+  get('info').innerHTML='<div class="row"><div><p class="eyebrow">'+(i===6?t('Bağlantılı kayıt','Linked record'):event.type)+' · '+lot(j)+' · '+names[i]+'</p><h2>'+questions[i]+'</h2></div><a id="download" download="coc-'+rate+'.jsonld">'+t('EPCIS JSON-LD indir ↓','Download EPCIS JSON-LD ↓')+'</a></div><p class="story">'+facts[i]+'</p>'+steps+
     '<div class="metrics">'+metric(t('Tesis','Facility'),'GLN-'+(j+1))+metric(t('Girdi','Input'),i===6?'LOT-T01':inputs[j].map(([k,q])=>lot(k).split(':')[1]+' · '+kg(q)).join(' + ')||kg(mass[j]))+
     metric(t('Fire','Loss'),i===6||j<2?'—':kg(r.lossKg))+metric(t('Örnek kanıt','Example evidence'),r.evidence)+'</div>'+
     '<p class="note">'+t('Hesap dönemi: Ocak 2026 · İplikten sonra fireler tüm liflere orantılı dağıtılır. Her iki dokuma tesisi aynı karışımı kullanır.', 'Accounting period: January 2026 · Losses after spinning are proportional. Both mills use the same blend.')+'</p>'+
-    '<div class="row"><b>'+t('İplikte geri dönüştürülmüş pay','Recycled share in yarn')+' · '+pct(share)+'</b><span>'+t('Girdide %30 · Göreli verim','30% input · Relative yield')+' '+rate+'/96 = '+num(rate/96)+'</span></div>'+
-    '<div class="bar"><i style="width:'+100*share+'%"></i><i style="flex:1"></i></div><div class="row"><span>'+kg(rate*3)+' '+shareLabel+'</span><span>672 kg '+t('birincil','virgin')+'</span></div>'+
+    (i===2?'<div class="math"><p><b>'+kg(rate*3)+' ÷ '+kg(mass[2])+' = '+pct(share)+'</b></p><div class="row"><b>'+t('İplikte geri dönüştürülmüş pay','Recycled share in yarn')+' · '+pct(share)+'</b><span>'+t('Girdide %30 · Göreli verim','30% input · Relative yield')+' '+rate+'/96 = '+num(rate/96)+'</span></div>'+
+    '<div class="bar"><i style="width:'+100*share+'%"></i><i style="flex:1"></i></div><div class="row"><span>'+kg(rate*3)+' '+shareLabel+'</span><span>672 kg '+t('yeni pamuk','virgin cotton')+'</span></div></div>':'')+
     '<details><summary>'+t('EPCIS 2.0 · Seçili olay','EPCIS 2.0 · Selected event')+(i===6?t(' (konfeksiyon)',' (assembly)'):'')+'</summary><pre id="event"></pre></details>'+
     '<details><summary>'+t('Hesap ve kanıt referansları · Ocak 2026 · EPCIS dışı','Calculation and evidence references · January 2026 · Outside EPCIS')+'</summary><a id="ledger" download="example-'+rate+'.json">'+t('Hesap kaydını indir ↓','Download calculation record ↓')+'</a><pre id="record"></pre></details>';
+  get('steps').querySelectorAll('[data-step]').forEach(btn=>btn.onclick=()=>visit(Number(btn.dataset.step)));
+  get('return').onclick=()=>{
+    get('trace').hidden=true;
+    get('start').focus({preventScroll:true});
+    window.scrollTo(0,0);
+  };
   get('event').textContent=JSON.stringify({'@context':epcis['@context'],...event},null,2);
   get('record').textContent=JSON.stringify(record,null,2);
   get('ledger').href='data:application/json;charset=utf-8,'+encodeURIComponent(get('record').textContent);
@@ -137,6 +154,13 @@ function render(){
   get('sources').innerHTML='<p>'+t('Temsili kimlikler ve miktarlar. Bu örnek sertifika, kütle dengesi doğrulaması veya resmi DPP oluşturmaz. Kaynak: Avrupa Komisyonu, EDF Textiles çalışma belgesi, §16 (2026), s. 45–50.',
     'Synthetic identifiers and quantities. No certification, mass balance verification or official DPP. Reference: European Commission, EDF Textiles working document, §16 (2026), pp. 45–50.')+'</p><a href="https://ref.gs1.org/standards/epcis/2.0.1/">GS1 EPCIS 2.0.1 ↗</a>';
   connect();
+}
+function visit(index){
+  selected=index;
+  get('trace').hidden=false;
+  render();
+  get('info').focus({preventScroll:true});
+  get('info').scrollIntoView({block:'start'});
 }
 get('lang').onchange=e=>{en=e.target.value==='en';render()};
 new ResizeObserver(connect).observe(get('diagram'));

@@ -67,16 +67,21 @@ function render(){
   get('back').textContent=t('← Değer zinciri haritası','← Value chain map');
   get('back').href='index.html?lang='+get('lang').value;
   const {mass,inputs,lot,events,share,epcis,record}=model(rate);
-  const names=t(['Birincil pamuk','Geri kazanılmış pamuk','İplik üretimi','Dokuma A','Dokuma B','Konfeksiyon','DPP önizlemesi'],
+  const names=t(['Yeni pamuk','Geri dönüştürülmüş pamuk','İplik üretimi','Dokuma A','Dokuma B','Konfeksiyon','DPP önizlemesi'],
     ['Virgin cotton','Recycled cotton','Spinning','Weaving A','Weaving B','Garment assembly','DPP preview']);
-  get('learning-title').textContent=t('Bu örnekte ne öğreneceksiniz?', 'What will you learn from this example?');
+  const recycled = 3 * rate;
+  get('learning-title').textContent = rate === 88
+    ? t('Pamuk karışımının %30’u geri dönüştürülmüş. Tişörtte bu oran neden %28,21?',
+        'The cotton blend starts at 30% recycled content. Why does the T-shirt end up at 28.21%?')
+    : t('Bu kez tişörtteki geri dönüştürülmüş pamuk oranı neden %30 kaldı?',
+        'Why does the T-shirt still contain 30% recycled cotton this time?');
   const goals = [
-    t('Bir iplik partisinin iki dokuma tesisine nasıl dağıtıldığını ve kumaşların hangi tişört partisinde birleştiğini izleyeceksiniz.',
-      'Trace a yarn lot to two weaving mills and see how their fabrics come together in one T-shirt batch.'),
-    t('Lif verimini değiştirerek başlangıçtaki %30 geri dönüştürülmüş pamuk oranının üretim kayıplarıyla nasıl değiştiğini göreceksiniz.',
-      'Change the fibre yield to see how production losses affect the initial 30% recycled cotton share.'),
-    t('EPCIS kayıtlarındaki girdi ve çıktı miktarlarını inceleyip ürün pasaportunda (DPP) gösterilen oranın nasıl hesaplandığını göreceksiniz.',
-      'Explore input and output quantities in EPCIS records and see how the share shown in the digital product passport (DPP) is calculated.')
+    t('Bir fabrika 700 kg yeni pamukla 300 kg geri dönüştürülmüş pamuğu karıştırıyor. Yani her 100 kg pamuğun 30 kg’ı geri dönüştürülmüş.',
+      'A mill mixes 700 kg of virgin cotton with 300 kg of recycled cotton. That gives us 30 kg of recycled cotton in every 100 kg.'),
+    t('İplik yapılırken yeni pamuğun %4’ü, geri dönüştürülmüş pamuğun '+pct((100-rate)/100)+ (rate === 88 ? '’si' : '’ü') + ' kayboluyor. Geriye 672 kg yeni pamuk ve '+kg(recycled)+' geri dönüştürülmüş pamuk kalıyor.',
+      'Spinning loses 4% of the virgin cotton and '+(100-rate)+'% of the recycled cotton. That leaves 672 kg of virgin cotton and '+kg(recycled)+' of recycled cotton.'),
+    t(kg(mass[2])+' ipliğin '+recycled+' kg’ı geri dönüştürülmüş pamuk. Bu da '+pct(share)+' ediyor. Örnekte dokuma ve dikim sırasında iki pamuk türü aynı oranda azaldığı için bu pay değişmiyor.',
+      'Of the '+kg(mass[2])+' of yarn, '+kg(recycled)+' is recycled cotton. That gives '+pct(share)+'. In this example, weaving and sewing remove equal proportions of both fibres, so the share stays the same.')
   ];
   get('learning-goals').replaceChildren(...goals.map(text => {
     const item = document.createElement('li');
@@ -85,10 +90,10 @@ function render(){
   }));
   get('intro').innerHTML='<div><p class="eyebrow">'+t('Örnek senaryo · Kontrollü karışım','Example scenario · Controlled blending')+
     '</p><b>'+t('1.000 kg pamuktan bir tişört partisine','From 1,000 kg of cotton to a T-shirt batch')+'</b><p class="note">'+
-    t('Bir aşama seç veya lif verimini değiştir. Oklar malzeme akışını, son ok veri aktarımını gösterir.',
-    'Select a stage or change the yield. Arrows show material flow, then data transfer to the DPP.')+
-    '</p></div><label>'+t('Geri kazanılmış lif verimi','Recycled fibre yield')+
-    '<select id="rate"><option value="88">'+t('%88 · Farklı verim','88% · Different yields')+'</option><option value="96">'+t('%96 · Eşit verim','96% · Equal yields')+'</option></select></label>';
+    t('Tişörtteki oranı kontrol etmek için kartlara tıkla. Her aşamada hangi partiden ne kadar malzeme kullanıldığını görebilirsin.',
+    'Select a card to trace the figures back to the batches and quantities used at each stage.')+
+    '</p></div><label>'+t('300 kg geri dönüştürülmüş pamuktan ipliğe geçen','Recycled cotton retained from 300 kg')+
+    '<select id="rate"><option value="88">'+t('264 kg (%88)','264 kg (88%)')+'</option><option value="96">'+t('288 kg (%96)','288 kg (96%)')+'</option></select></label>';
   get('rate').value=rate;
   get('rate').onchange=e=>{rate=Number(e.target.value);render();get('rate').focus()};
   const columns=[1,1,2,3,3,4,5],rows=['1','2','1 / 3','1','2','1 / 3','1 / 3'];

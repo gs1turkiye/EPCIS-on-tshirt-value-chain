@@ -140,7 +140,7 @@ function render(){
     '<div class="row"><b>'+t('İplikte geri dönüştürülmüş pay','Recycled share in yarn')+' · '+pct(share)+'</b><span>'+t('Girdide %30 · Göreli verim','30% input · Relative yield')+' '+rate+'/96 = '+num(rate/96)+'</span></div>'+
     '<div class="bar"><i style="width:'+100*share+'%"></i><i style="flex:1"></i></div><div class="row"><span>'+kg(rate*3)+' '+shareLabel+'</span><span>672 kg '+t('birincil','virgin')+'</span></div>'+
     '<details><summary>'+t('EPCIS 2.0 · Seçili olay','EPCIS 2.0 · Selected event')+(i===6?t(' (konfeksiyon)',' (assembly)'):'')+'</summary><pre id="event"></pre></details>'+
-    '<details><summary>'+t('Hesap ve kanıt referansları · Ocak 2026 · EPCIS dışı','Calculation and evidence references · January 2026 · Outside EPCIS')+'</summary><a id="ledger" download="example-'+rate+'.json">'+t('Hesap kaydını indir ↓','Download calculation record ↓')+'</a><pre id="record"></pre></details>';
+    '<details><summary>'+t('Hesaplama ve destekleyici kanıt verileri · Ocak 2026 · EPCIS ile ilişkili ek veri kümesi','Calculation and supporting evidence data · January 2026 · Supplementary dataset linked to EPCIS')+'</summary><a id="ledger" download="example-'+rate+'.json">'+t('Hesap kaydını indir ↓','Download calculation record ↓')+'</a><pre id="record"></pre></details>';
   get('event').textContent=JSON.stringify({'@context':epcis['@context'],...event},null,2);
   get('record').textContent=JSON.stringify(record,null,2);
   get('ledger').href='data:application/json;charset=utf-8,'+encodeURIComponent(get('record').textContent);

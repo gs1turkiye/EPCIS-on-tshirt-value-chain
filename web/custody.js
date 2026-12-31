@@ -71,8 +71,8 @@ function render(){
     ['Virgin cotton','Recycled cotton','Spinning','Weaving A','Weaving B','Garment assembly','DPP preview']);
   get('claim').innerHTML = '<p class="eyebrow">'+t('Örnek dijital ürün pasaportu · Pamuklu tişört','Example digital product passport · Cotton T-shirt')+'</p>'+
     '<h2><span id="fraction">'+pct(share)+'</span>'+t('geri dönüştürülmüş pamuk','recycled cotton')+'</h2>'+
-    '<p>'+t('Bu tişörtün üretimi 700 kg yeni pamuk ve 300 kg geri dönüştürülmüş pamukla başlıyor. Haritada pamuğun ipliğe, ipliğin iki ayrı tesiste kumaşa ve kumaşların tişörte dönüşümünü izleyin.',
-      'This T-shirt starts with 700 kg of virgin cotton and 300 kg of recycled cotton. Follow the cotton through spinning, weaving at two mills and garment assembly.')+'</p>'+
+    '<p>'+t('Bu tişörtün üretimi 700 kg yeni pamuk ve 300 kg geri dönüştürülmüş pamukla başlıyor. Pamuk önce ipliğe, ardından iki ayrı tesiste kumaşa dönüşüyor. Bu yolculuğun pamuktan tişörte kadar EPCIS kayıtları yardımıyla nasıl izlenebileceğini görün.',
+      'This T-shirt starts with 700 kg of virgin cotton and 300 kg of recycled cotton. The cotton is spun into yarn and woven into fabric at two different mills. See how EPCIS records let you trace the journey from cotton to T-shirt.')+'</p>'+
     '<p>'+t('Geri dönüştürülmüş pamuğun ne kadarının ipliğe geçtiğini değiştirin. Üretim kaybının pasaporttaki oranı nasıl etkilediğini görün.',
       'Change how much recycled cotton makes it into the yarn to see how production losses affect the percentage in the passport.')+'</p>'+
     '<button id="start">'+t('Üretim haritasına git','View the production map')+' ↓</button>';

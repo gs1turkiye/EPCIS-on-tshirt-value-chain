@@ -22,6 +22,9 @@ function updateStatus() {
 }
 function setLanguage(language) {
   state.language = language;
+  $("#custodyLink").textContent = language === "tr" ? "Gözetim zinciri" : "Chain of custody";
+  $("#custodyLink").href = "custody.html?lang=" + language;
+  $("#languageSelect").value = language;
   document.documentElement.lang = language;
   document.title = language === "en" ? "T-shirt Value Chain — EPCIS Map" : "T-shirt Değer Zinciri — EPCIS Haritası";
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
@@ -218,7 +221,7 @@ function resetSelection() {
 function escapeHtml(value) { return value.replace(/[&<>]/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[char])); }
 
 $("#languageSelect").addEventListener("change", event => setLanguage(event.target.value));
-setLanguage("en");
+setLanguage(new URLSearchParams(location.search).get("lang") === "tr" ? "tr" : "en");
 
 loadData().catch(error => {
   $("#status").textContent = t("dataLoadError");

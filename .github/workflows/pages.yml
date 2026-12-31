@@ -29,7 +29,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p _site/web _site/data
-          cp web/index.html web/app.js web/styles.css _site/web/
+          cp web/index.html web/app.js web/styles.css web/custody.html web/custody.css web/custody.js _site/web/
           cp data/map-nodes.json data/map-edges.json data/tshirt-lifecycle.jsonld _site/data/
           touch _site/.nojekyll
           printf '%s\n' \

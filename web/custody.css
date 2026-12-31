@@ -27,3 +27,9 @@ footer{padding:14px 0}footer p{margin:0;max-width:90ch}
 header{flex-wrap:wrap;align-items:start;padding:15px}.stage b{font-size:13px}#info{padding:14px}
 #intro label{flex-wrap:wrap}#intro select{max-width:100%}}
 @media print{#diagram{break-inside:avoid}header .header-actions,details{display:none}*{print-color-adjust:exact}}
+#learning{margin-bottom:20px;padding:16px 20px;background:#e6f1e9;border-left:4px solid var(--green);border-radius:0 12px 12px 0}
+#learning h2{font-size:18px;color:#124b40}
+#learning ol{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none;padding:0;margin:12px 0 0;counter-reset:goal}
+#learning li{display:flex;gap:10px;line-height:1.5;counter-increment:goal}
+#learning li::before{content:counter(goal);background:#176b50;color:white;font-weight:700;border-radius:50%;flex:0 0 23px;height:23px;text-align:center;line-height:23px;font-size:12px}
+@media(max-width:940px){#learning ol{grid-template-columns:1fr;gap:10px}#learning{padding:14px}}

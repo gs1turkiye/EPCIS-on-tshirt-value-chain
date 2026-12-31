@@ -69,6 +69,20 @@ function render(){
   const {mass,inputs,lot,events,share,epcis,record}=model(rate);
   const names=t(['Birincil pamuk','Geri kazanılmış pamuk','İplik üretimi','Dokuma A','Dokuma B','Konfeksiyon','DPP önizlemesi'],
     ['Virgin cotton','Recycled cotton','Spinning','Weaving A','Weaving B','Garment assembly','DPP preview']);
+  get('learning-title').textContent=t('Bu örnekte ne öğreneceksiniz?', 'What will you learn from this example?');
+  const goals = [
+    t('Bir iplik partisinin iki dokuma tesisine nasıl dağıtıldığını ve kumaşların hangi tişört partisinde birleştiğini izleyeceksiniz.',
+      'Trace a yarn lot to two weaving mills and see how their fabrics come together in one T-shirt batch.'),
+    t('Lif verimini değiştirerek başlangıçtaki %30 geri dönüştürülmüş pamuk oranının üretim kayıplarıyla nasıl değiştiğini göreceksiniz.',
+      'Change the fibre yield to see how production losses affect the initial 30% recycled cotton share.'),
+    t('EPCIS kayıtlarındaki girdi ve çıktı miktarlarını inceleyip ürün pasaportunda (DPP) gösterilen oranın nasıl hesaplandığını göreceksiniz.',
+      'Explore input and output quantities in EPCIS records and see how the share shown in the digital product passport (DPP) is calculated.')
+  ];
+  get('learning-goals').replaceChildren(...goals.map(text => {
+    const item = document.createElement('li');
+    item.textContent = text;
+    return item;
+  }));
   get('intro').innerHTML='<div><p class="eyebrow">'+t('Örnek senaryo · Kontrollü karışım','Example scenario · Controlled blending')+
     '</p><b>'+t('1.000 kg pamuktan bir tişört partisine','From 1,000 kg of cotton to a T-shirt batch')+'</b><p class="note">'+
     t('Bir aşama seç veya lif verimini değiştir. Oklar malzeme akışını, son ok veri aktarımını gösterir.',
